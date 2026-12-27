@@ -105,7 +105,9 @@ Full notes for each version are on the [releases page](https://github.com/simipo
 
 Something not working? Start with the [troubleshooting guide](docs/TROUBLESHOOTING.md): fixes by phone type (Adreno, Mali, Xclipse, PowerVR).
 
-The issue page is closed, so ask for help elsewhere, for example in a community thread about Lumiose Native. Give your phone model, GPU and app version, and a debug report: ☰ → System → **Make a debug report** puts the logs and your phone's GPU and driver details into one ZIP in `Download/` (`PokemonLegendsZA-debug-report.zip`) and shows where it saved it. No game files or saves are included. **Never share game files, keys or firmware.**
+**Best way:** go to where the problem shows, open ☰ → System → **Record a bug** and keep playing for ten seconds. The app writes down the frame times, its log, three pictures and one whole frame, makes a debug report with them in `Download/`, and opens a GitHub issue with your phone, GPU and version filled in. Attach the ZIP there: GitHub cannot add it by itself. No game files or saves are included.
+
+If you cannot do that, open an issue by hand. Give your phone model, GPU and app version, and a debug report: ☰ → System → **Make a debug report** puts the logs and your phone's GPU and driver details into one ZIP in `Download/` (`PokemonLegendsZA-debug-report.zip`) and shows where it saved it. No game files or saves are included. **Never share game files, keys or firmware.**
 
 ## Support the project
 
