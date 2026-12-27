@@ -2,7 +2,7 @@
 
 What to do when Pokémon Legends: Z-A doesn't start, looks wrong or runs badly on your phone. Written for Lumiose Native **0.8**.
 
-Lumiose Native's issue page is closed, so this page is the main help. Work through **First steps** before anything else, then find your phone's graphics chip below.
+Try this page before you [open an issue](https://github.com/simipoB/Lumiose-Native-Android/issues). Work through **First steps** before anything else, then find your phone's graphics chip below.
 
 ## Which graphics chip does my phone have?
 
