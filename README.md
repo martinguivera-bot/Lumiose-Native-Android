@@ -3,7 +3,7 @@
 **Pokémon Legends: Z-A (Switch, update 2.0.2) running natively on Android.** Not emulation: the game's own ARM64 code runs on the phone, and its graphics (NVN) run on Vulkan. Built on the engine of [Galar Native](https://github.com/simipoB/Galar-Native-Android) (Sword and Shield), [Arceus Native](https://github.com/simipoB/Arceus-Native-Android) and [Paldea Native](https://github.com/simipoB/Paldea-Native-Android) (Scarlet and Violet).
 
 > [!CAUTION]
-> **Issues are open again.** v0.11 adds **Record a bug** to the app: see [Reporting problems](#reporting-problems). There is no promise of more updates.
+> **Issues are open again.** v0.11 adds a **BUG CAPTURE** button to the game: see [Reporting problems](#reporting-problems). There is no promise of more updates.
 
 > [!WARNING]
 > **Work in progress.** Legends: Z-A boots and plays on a Galaxy S25+ (Snapdragon 8 Elite, Adreno 830), and v0.6's fixes for Arm's own Mali driver were tested on a Mali-G720 phone. **Gameplay is still lightly tested**, and no other phones are known to run it. See [Known problems](#known-problems).
@@ -105,7 +105,7 @@ Full notes for each version are on the [releases page](https://github.com/simipo
 
 Something not working? Start with the [troubleshooting guide](docs/TROUBLESHOOTING.md): fixes by phone type (Adreno, Mali, Xclipse, PowerVR).
 
-**Best way:** go to where the problem shows, open ☰ → System → **Record a bug** and keep playing for ten seconds. The app writes down the frame times, its log, three pictures and one whole frame, makes a debug report with them in `Download/`, and opens a GitHub issue with your phone, GPU and version filled in. Attach the ZIP there: GitHub cannot add it by itself. No game files or saves are included.
+**Best way:** when the problem shows, tap the red **BUG CAPTURE** button at the top right of the game (or ☰ → System → **Record a bug**) and keep playing for ten seconds. You can hide the button in ☰ → System. The app writes down the frame times, its log, three pictures and one whole frame, makes a debug report with them in `Download/`, and opens a GitHub issue with your phone, GPU and version filled in. Attach the ZIP there: GitHub cannot add it by itself. No game files or saves are included.
 
 If you cannot do that, open an issue by hand. Give your phone model, GPU and app version, and a debug report: ☰ → System → **Make a debug report** puts the logs and your phone's GPU and driver details into one ZIP in `Download/` (`PokemonLegendsZA-debug-report.zip`) and shows where it saved it. No game files or saves are included. **Never share game files, keys or firmware.**
 
