@@ -29,7 +29,7 @@ final class GameSettings {
                     String l; while ((l = r.readLine()) != null) { String[] a = l.split("\t"); if (a.length >= 3) g.add(a); } } catch (Exception e) { }
                 if (!g.isEmpty()) break;
             }
-            if (g.isEmpty()) g.add(new String[] { "01008DB008C2C000", "Pokémon Shield", "PokemonShield" });
+            if (g.isEmpty()) g.add(new String[] { "0100F43008C44000", "Pokémon Legends: Z-A", "LumiosePrism" });
             games = g;
         }
         return games;
@@ -96,7 +96,7 @@ final class GameSettings {
     // the app's own name and where its official releases are (assets/app, from the base game's profile: Galar Native, Paldea Native)
     static String[] app(Context c) {
         try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getAssets().open("app"), "UTF-8"))) { String[] a = r.readLine().split("\t"); if (a.length >= 2) return a; } catch (Exception e) { }
-        return new String[] { "Galar Native", "github.com/simipoB/Galar-Native-Android" };
+        return new String[] { "Lumiose Prism", "github.com/NeeKinG-bot/valhall-native" };
     }
     // the installed app the chosen game can be set up from instead of a dump (assets/setup_from, the profile's setup_from_app: the PC-built Legends: Arceus app), else null
     static String setupFromApp(Context c) {
