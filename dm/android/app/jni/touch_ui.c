@@ -745,52 +745,51 @@ static int over_hud(float x, float y, float r) {
 }
 static void bubble(dm_ovl_item *it, int *n, int max, const ctl *c, int on, int lit, float a) {
     float r = on ? c->r * 0.95f : c->r, x = c->cx, y = c->cy, th = g_h / 1080.0f;
-    int g = lit ? 150 : 52; if (on) g += 60;
     float fill = over_hud(x, y, c->r) ? 0.0f : 1.0f;   // (over the game's HUD: rim and label only; judged at the button's own size, so pressing it never changes its look)
-    add(it, n, max, x, y + r * 0.05f, r * 1.02f, OVL_DISC, 0, 0, 0, 0.18f * a * fill);
-    add(it, n, max, x, y, r, OVL_DISC, g / 2, g / 2, g / 2 + 2, 0.40f * a * fill);
-    add(it, n, max, x, y, r * 0.90f, OVL_DISC, g, g + 2, g + 6, (on || lit ? 0.70f : 0.45f) * a * fill);
-    add(it, n, max, x - r * 0.28f, y - r * 0.38f, r * 0.22f, OVL_DISC, 255, 255, 255, 0.10f * a * fill);
-    dm_ovl_item *o = add(it, n, max, x, y, r * 0.90f, OVL_RING, 235, 236, 240, (on || lit ? 0.80f : 0.50f) * a); if (o) o->ring = clampf(2.4f * th / (r * 0.9f), 0.02f, 0.2f);
+    add(it, n, max, x, y + r * 0.05f, r * 1.02f, OVL_DISC, 11, 14, 17, 0.18f * a * fill);
+    add(it, n, max, x, y, r, OVL_DISC, 20, 25, 31, 0.40f * a * fill);
+    add(it, n, max, x, y, r * 0.90f, OVL_DISC, (on || lit) ? 0 : 20, (on || lit) ? 230 : 25, (on || lit) ? 118 : 31, (on || lit ? 0.70f : 0.45f) * a * fill);
+    add(it, n, max, x - r * 0.28f, y - r * 0.38f, r * 0.22f, OVL_DISC, 245, 247, 250, 0.10f * a * fill);
+    dm_ovl_item *o = add(it, n, max, x, y, r * 0.90f, OVL_RING, 245, 247, 250, (on || lit ? 0.80f : 0.50f) * a); if (o) o->ring = clampf(2.4f * th / (r * 0.9f), 0.02f, 0.2f);
     o = add(it, n, max, x, y, r, OVL_DISC, 0, 0, 0, 0); if (o) { o->glyph = c->glyph; o->gscale = c->glyph == OVL_G_ZL || c->glyph == OVL_G_ZR ? 0.62f : 0.55f; o->galpha = a; }
 }
 // the throw button: a Poké Ball as the game's HUD shows it (shadow, dark rim, red top half, white bottom half, a dark band, the white centre button), pressed = slightly smaller and brighter
 static void pokeball(dm_ovl_item *it, int *n, int max, const ctl *c, int on, float a) {
     float r = on ? c->r * 0.93f : c->r, x = c->cx, y = c->cy, th = g_h / 1080.0f; int lift = on ? 40 : 0;
-    add(it, n, max, x, y + r * 0.07f, r * 1.03f, OVL_DISC, 5, 20, 40, 0.35f * a);
-    add(it, n, max, x, y, r, OVL_DISC, 30, 30, 36, 0.92f * a);
-    add(it, n, max, x, y, r * 0.90f, OVL_DISC, 238, 238, 242, 0.95f * a);
-    add(it, n, max, x, y, r * 0.90f, OVL_HALF, 215 + lift / 3, 35 + lift, 40 + lift, 0.97f * a);
-    dm_ovl_item *o = add(it, n, max, x, y, r * 0.90f, OVL_RRECT, 30, 30, 36, 0.95f * a); if (o) { o->y = y - r * 0.08f; o->h = r * 0.16f; o->radius = 0.5f; }
-    add(it, n, max, x, y, r * 0.30f, OVL_DISC, 30, 30, 36, 0.95f * a);
-    add(it, n, max, x, y, r * 0.21f, OVL_DISC, 250, 250, 250, 0.98f * a);
-    add(it, n, max, x - r * 0.32f, y - r * 0.45f, r * 0.18f, OVL_DISC, 255, 255, 255, 0.35f * a);
-    o = add(it, n, max, x, y, r, OVL_RING, 210, 225, 240, 0.9f * a); if (o) o->ring = clampf(2.6f * th / r, 0.01f, 0.2f);
+    add(it, n, max, x, y + r * 0.07f, r * 1.03f, OVL_DISC, 11, 14, 17, 0.35f * a);
+    add(it, n, max, x, y, r, OVL_DISC, 20, 25, 31, 0.92f * a);
+    add(it, n, max, x, y, r * 0.90f, OVL_DISC, 245, 247, 250, 0.95f * a);
+    add(it, n, max, x, y, r * 0.90f, OVL_HALF, 0, 230, 118, 0.97f * a);
+    dm_ovl_item *o = add(it, n, max, x, y, r * 0.90f, OVL_RRECT, 20, 25, 31, 0.95f * a); if (o) { o->y = y - r * 0.08f; o->h = r * 0.16f; o->radius = 0.5f; }
+    add(it, n, max, x, y, r * 0.30f, OVL_DISC, 20, 25, 31, 0.95f * a);
+    add(it, n, max, x, y, r * 0.21f, OVL_DISC, 245, 247, 250, 0.98f * a);
+    add(it, n, max, x - r * 0.32f, y - r * 0.45f, r * 0.18f, OVL_DISC, 245, 247, 250, 0.35f * a);
+    o = add(it, n, max, x, y, r, OVL_RING, 245, 247, 250, 0.9f * a); if (o) o->ring = clampf(2.6f * th / r, 0.01f, 0.2f);
 }
 // the settings button: a bubble with three white bars (☰)
 static void menu_icon(dm_ovl_item *it, int *n, int max, const ctl *c, float a) {
     bubble(it, n, max, c, 0, 0, a);
     float bw = c->r * 0.95f, bh = c->r * 0.13f;
-    for (int k = -1; k <= 1; k++) { dm_ovl_item *o = add(it, n, max, c->cx, c->cy, c->r, OVL_RRECT, 255, 255, 255, 0.95f * a);
+    for (int k = -1; k <= 1; k++) { dm_ovl_item *o = add(it, n, max, c->cx, c->cy, c->r, OVL_RRECT, 245, 247, 250, 0.95f * a);
         if (o) { o->x = c->cx - bw / 2; o->y = c->cy + k * c->r * 0.30f - bh / 2; o->w = bw; o->h = bh; o->radius = 0.5f; } }
 }
 // the back button, as the game draws its button prompts (the Satchel's "B Back"): a near-white disc with a dark B, a faint shadow; pressed = greyer
 static void back_button(dm_ovl_item *it, int *n, int max, const ctl *c, int on, float a) {
-    float r = c->r, x = c->cx, y = c->cy; int v = on ? 190 : 238;
-    add(it, n, max, x, y + r * 0.10f, r * 1.04f, OVL_DISC, 0, 0, 0, 0.30f * a);
-    dm_ovl_item *o = add(it, n, max, x, y, r, OVL_DISC, v, v, v, 0.97f * a);
+    float r = c->r, x = c->cx, y = c->cy;
+    add(it, n, max, x, y + r * 0.10f, r * 1.04f, OVL_DISC, 11, 14, 17, 0.30f * a);
+    dm_ovl_item *o = add(it, n, max, x, y, r, OVL_DISC, on ? 20 : 245, on ? 25 : 247, on ? 31 : 250, 0.97f * a);
     if (o) { o->glyph = c->glyph; o->gscale = 0.62f; o->galpha = a; o->gdark = 0.85f; }
 }
 // the stick, in the same frosted grey: a faint base with a light ring and an inner ring, and a grey knob
 static void compass(dm_ovl_item *it, int *n, int max, float a, float g_stick_x, float g_stick_y, float g_knob_x, float g_knob_y, float r) {   // (base, knob, radius)
     float th = g_h / 1080.0f, kr = r * 0.42f, fill = over_hud(g_stick_x, g_stick_y, r) ? 0.0f : 1.0f;   // (over the game's HUD: rings only)
-    add(it, n, max, g_stick_x, g_stick_y, r, OVL_DISC, 40, 42, 46, 0.28f * a * fill);
-    dm_ovl_item *o = add(it, n, max, g_stick_x, g_stick_y, r, OVL_RING, 235, 236, 240, 0.50f * a); if (o) o->ring = clampf(2.4f * th / r, 0.01f, 0.2f);
-    o = add(it, n, max, g_stick_x, g_stick_y, r * 0.80f, OVL_RING, 235, 236, 240, 0.18f * a); if (o) o->ring = clampf(1.6f * th / (r * 0.8f), 0.01f, 0.2f);
-    add(it, n, max, g_knob_x, g_knob_y + kr * 0.10f, kr, OVL_DISC, 0, 0, 0, 0.18f * a);
-    add(it, n, max, g_knob_x, g_knob_y, kr, OVL_DISC, 120, 122, 128, 0.62f * a);
-    add(it, n, max, g_knob_x, g_knob_y - kr * 0.30f, kr * 0.6f, OVL_DISC, 255, 255, 255, 0.10f * a);
-    o = add(it, n, max, g_knob_x, g_knob_y, kr, OVL_RING, 240, 240, 245, 0.75f * a); if (o) o->ring = clampf(2.2f * th / kr, 0.02f, 0.3f);
+    add(it, n, max, g_stick_x, g_stick_y, r, OVL_DISC, 11, 14, 17, 0.28f * a * fill);
+    dm_ovl_item *o = add(it, n, max, g_stick_x, g_stick_y, r, OVL_RING, 245, 247, 250, 0.50f * a); if (o) o->ring = clampf(2.4f * th / r, 0.01f, 0.2f);
+    o = add(it, n, max, g_stick_x, g_stick_y, r * 0.80f, OVL_RING, 245, 247, 250, 0.18f * a); if (o) o->ring = clampf(1.6f * th / (r * 0.8f), 0.01f, 0.2f);
+    add(it, n, max, g_knob_x, g_knob_y + kr * 0.10f, kr, OVL_DISC, 11, 14, 17, 0.18f * a);
+    add(it, n, max, g_knob_x, g_knob_y, kr, OVL_DISC, 20, 25, 31, 0.62f * a);
+    add(it, n, max, g_knob_x, g_knob_y - kr * 0.30f, kr * 0.6f, OVL_DISC, 245, 247, 250, 0.10f * a);
+    o = add(it, n, max, g_knob_x, g_knob_y, kr, OVL_RING, 245, 247, 250, 0.75f * a); if (o) o->ring = clampf(2.2f * th / kr, 0.02f, 0.3f);
 }
 // the player's settings (env.txt, set on the app's settings screen): DM_TOUCH_OPACITY 20-100 (%), DM_TOUCH_FADE seconds untouched before the controls go faint (0 = never)
 static float g_opacity = -1, g_fade = 3.0f;
@@ -843,7 +842,7 @@ int front_overlay(dm_ovl_item *it, int max, int width, int height) {
             if (c == C_STICK || c == C_RSTICK) compass(it, &n, max, a, k->cx, k->cy, k->cx, k->cy, k->r);
             else if (c == C_THROW) pokeball(it, &n, max, k, 0, a); else if (c == C_MENU) menu_icon(it, &n, max, k, a); else bubble(it, &n, max, k, 0, 0, a);
             int sel = c == g_sel; float rr = k->r * (sel ? 1.22f : 1.12f);   // (the one a pinch sizes: a thicker, paler ring)
-            dm_ovl_item *o = add(it, &n, max, k->cx, k->cy, rr, OVL_RING, 255, sel ? 245 : 210, sel ? 190 : 60, 0.95f * a); if (o) o->ring = clampf((sel ? 7.0f : 4.0f) * (g_h / 1080.0f) / rr, 0.02f, 0.3f); }
+            dm_ovl_item *o = add(it, &n, max, k->cx, k->cy, rr, OVL_RING, 0, 230, 118, 0.95f * a); if (o) o->ring = clampf((sel ? 7.0f : 4.0f) * (g_h / 1080.0f) / rr, 0.02f, 0.3f); }
     } else if (g_visible) {
         double t = now_s(); int idle = (g_fade > 0 && t - g_touch_t > g_fade) && !g_btn && !g_stick_on && !g_rstick_on;   // nothing touched for the fade time: everything faint (in menus and cutscenes too: hiding them there broke the flow of play)
         float ia = idle ? 0.22f : 1.0f;
@@ -856,18 +855,18 @@ int front_overlay(dm_ovl_item *it, int max, int width, int height) {
             int on = (g_btn & g_c[c].btn) != 0; float al = c >= C_UP && c <= C_RIGHT && faint && !on ? 0.25f : 1.0f; if (idle) al = fminf(al, ia);
             if (c == C_THROW) { pokeball(it, &n, max, &g_c[c], on, al);
                 int aiming = 0; for (int i = 0; i < 10; i++) if (g_ptr[i].id >= 0 && g_ptr[i].target == C_THROW && t - g_ptr[i].t0 >= QUICK_S) aiming = 1;
-                if (aiming || g_qt0 >= 0) { dm_ovl_item *o = add(it, &n, max, g_c[c].cx, g_c[c].cy, g_c[c].r * 1.22f, OVL_RING, 255, 214, 80, 0.95f); if (o) o->ring = 0.14f; }   // aiming / thrown: a gold ring
+                if (aiming || g_qt0 >= 0) { dm_ovl_item *o = add(it, &n, max, g_c[c].cx, g_c[c].cy, g_c[c].r * 1.22f, OVL_RING, 0, 230, 118, 0.95f); if (o) o->ring = 0.14f; }   // aiming / thrown: an emerald ring
                 continue; }
             if (c == C_BACK) { back_button(it, &n, max, &g_c[c], on, 1.0f); continue; }   // never faint: it is the menu's own control
             if (c == C_LOCK) {   // lock-on: a reticle, a brighter frost while on
                 bubble(it, &n, max, &g_c[c], g_lockon, g_lockon, g_lockon ? 1.0f : al); float r = g_c[c].r;
-                dm_ovl_item *o = add(it, &n, max, g_c[c].cx, g_c[c].cy, r * 0.55f, OVL_RING, 255, 255, 255, 0.95f * (g_lockon ? 1.0f : al)); if (o) o->ring = 0.28f;
-                add(it, &n, max, g_c[c].cx, g_c[c].cy, r * 0.14f, OVL_DISC, 255, 255, 255, 0.95f * (g_lockon ? 1.0f : al));
+                dm_ovl_item *o = add(it, &n, max, g_c[c].cx, g_c[c].cy, r * 0.55f, OVL_RING, 245, 247, 250, 0.95f * (g_lockon ? 1.0f : al)); if (o) o->ring = 0.28f;
+                add(it, &n, max, g_c[c].cx, g_c[c].cy, r * 0.14f, OVL_DISC, 245, 247, 250, 0.95f * (g_lockon ? 1.0f : al));
                 continue; }
             if (c == C_MENU) { menu_icon(it, &n, max, &g_c[c], idle ? fmaxf(al, 0.45f) : al); continue; }   // (never quite gone: it is how the settings are found)
             bubble(it, &n, max, &g_c[c], on, 0, al);
             if (c >= C_UP && c <= C_RIGHT && al == 1.0f) { float r = g_c[c].r, ox = c == C_LEFT ? -0.42f : c == C_RIGHT ? 0.42f : 0, oy = c == C_UP ? -0.42f : c == C_DOWN ? 0.42f : 0;
-                add(it, &n, max, g_c[c].cx + ox * r, g_c[c].cy + oy * r, r * 0.22f, OVL_DISC, 255, 255, 255, 0.9f); } }
+                add(it, &n, max, g_c[c].cx + ox * r, g_c[c].cy + oy * r, r * 0.22f, OVL_DISC, 245, 247, 250, 0.9f); } }
         compass(it, &n, max, g_stick_on ? 1.0f : idle ? ia : GESTURES_ON ? 1.0f : 0.75f, g_stick_x, g_stick_y, g_knob_x, g_knob_y, g_c[C_STICK].r);
         if (g_c[C_RSTICK].shown) compass(it, &n, max, g_rstick_on ? 1.0f : idle ? ia : GESTURES_ON ? 1.0f : faint ? 0.25f : 0.75f, g_c[C_RSTICK].cx,
              g_c[C_RSTICK].cy, g_rknob_x, g_rknob_y, g_c[C_RSTICK].r);
