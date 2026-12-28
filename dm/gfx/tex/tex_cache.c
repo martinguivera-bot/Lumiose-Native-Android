@@ -24,7 +24,7 @@ static void pack_open(void);
 static int ready(void) {
     pthread_mutex_lock(&g_lock);
     if (!g_ready) {
-        g_ready = 1; g_dir = getenv("DM_TEX_CACHE"); const char *mb = getenv("DM_TEX_CACHE_MB"); g_cap = (mb ? atoll(mb) : 1024) << 20;
+        g_ready = 1; g_dir = getenv("DM_TEX_CACHE"); const char *mb = getenv("DM_TEX_CACHE_MB"); g_cap = (mb ? atoll(mb) : 512) << 20;
         if (g_dir && (!*g_dir || g_cap <= 0)) g_dir = NULL;
         if (g_dir) { mkdir(g_dir, 0700); g_used = dir_size(g_dir); fprintf(stderr, "texture cache: %s, %lld of %lld MB used\n", g_dir, g_used >> 20, g_cap >> 20); }
         pack_open();
